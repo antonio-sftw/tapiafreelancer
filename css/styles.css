@@ -1,0 +1,219 @@
+/* GLOBALES */
+/* Al chile no entendi porque pero tiene que ver con los pixeles de diferentes pantallas */
+html{
+    font-size: 62.5%;
+    box-sizing: border-box;
+}
+*, *:before, *:after{
+    box-sizing: inherit;
+}  
+body{
+    font-size: 16px; /*1 rem = 10 px*/
+    font-family: 'Krub', sans-serif; /*el tipo de letra de toda la pagina, importado de Google Fonts*/
+    background-image: linear-gradient(to bottom, white 0%, #dfe9f3 100%); /*degradado de color al ir bajando*/
+}
+/* Esas 2 lineas de arriba ponlas en todos tus proyectos */
+
+/* AQUI SE SIGUE EL ENFOQUE DE MOBILE FIRST PARA SITIOS RESPONSIVOS, se pone primero como se ve en celular y en los media query para adaptar a cualquier dispositivo mas grande */
+
+/* TODOS LOS HEADERS */
+h1, h2, h3{
+    text-align: center;
+}
+a{ /*todos los enlaces*/
+    text-decoration: none;
+    color: black;
+}
+/* H1 */
+.titulo{
+    font-size: 3.3rem;
+}
+.titulo span{
+    font-size: 2rem;
+}
+/* BOTONES */
+.boton{ /*clase creada para definir las caracteristicas esteticas de los 2 botones en la pagina*/
+    background-color: #ff2825; /*color de fondo*/
+    color: white;
+    padding: 1rem 2.5rem; /*Alto y ancho de margen hacia adentro*/
+    text-decoration: none; /*quita la linea fea de subrayado*/
+    text-transform: uppercase; /*transforma a mayusculas*/
+    font-weight: bold; /*negritas*/
+    border-radius: 1rem; /*bordes redondeados*/
+    border: none; /*quitar el borde*/
+    /* estos ultimos 2 son para em MEDIA QUERY de abajo, para que se transforme el boton si se ingresa desde un celular */
+    width: 80%;
+    text-align: center;
+}
+@media(min-width: 480px){ /* todo mas grande que un celular */
+    .boton{
+        width: auto;
+        /* background-color: aquamarine; */
+    }
+}
+.boton:hover{ /*clase creada para el evento del mouse sobre el boton*/
+    cursor: pointer;
+}
+/* BARRA DE NAVEGACION */
+.nav-background{/*clase creada para afectar a todo dentro del DIV que envuelve a NAV*/
+    background-color: #ff2825;
+}
+.contenedor{ /*clase creada para centrar todos los elementos de la NAV y del MAIN*/
+    max-width: 100rem; /*anchura*/
+    margin: 0 auto; /*centrar*/
+}
+.navegacion{ /*clase creada para cambiar la forma en que estan ordenados los elementos dentro de NAV*/
+    /* celular */
+    display: flex; /*FLEX una delante de otra - BLOCK una debajo de otra - GRID un poco de ambos*/
+    flex-direction: column;
+}
+/* MEDIA QUERY para hacer que el diseño se comporte de diferente manera dependiendo si es celular o tablet o tv */
+@media(min-width: 480px){ /* todo mas grande que un celular */
+    .navegacion{
+        flex-direction: row;
+        justify-content: space-around;
+    }
+}
+.navegacion a{ /*clase creada para solo afectar a los enlaces "a" dentro de NAV*/
+    display: block;
+    text-align: center; /*alinear al centro*/
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 1rem; /*margen hacia adentro en todas direcciones*/
+}
+.navegacion a:hover{ /*clase creada para el evento del mouse sobre un elemento de NAV*/
+    background-color: black;
+    color: yellow;
+}
+/* IMAGEN */
+/*poner todo el texto desde Diseño... hasta Contactar*/
+.imagen1{ /*clase creada para colocar la imagen de mantel y modificar su tamaño y margen*/
+    background-image: url(../imagenes/portada.jpg); /*poner la imagen como fondo*/
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 27rem;
+    position: relative;
+    margin-bottom: 2rem; /*margen hacia abajo*/
+}
+.contenido-imagen1{
+    /* Colocacion y transparencia del velo sobre la imagen */
+    position: absolute;
+    background-color: rgba(0, 0, 0, .2); /*Transparencia de la imagen*/
+    width: 100%;
+    height: 100%;
+    /* Centrado, coloreado y alineado del texto sobre la imagen */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.contenido-imagen1 h2, .contenido-imagen1 p{ /*clase creada para afectar al header 2 y al parrafo "Tula hgo" contenidos en el DIV-contenido-imagen1*/
+    color: white;
+}
+.contenido-imagen1 h2{
+    font-size: 27px;
+}
+/* MAIN ("MIS SERVICIOS") */
+.sombra{ /*clase creada para darle sombra a cuadro del main, codigo importado de CSSMATIC.COM*/
+    -webkit-box-shadow: 0px 5px 15px 0px rgba(107,107,107,0.73);
+    -moz-box-shadow: 0px 5px 15px 0px rgba(107,107,107,0.73);
+    box-shadow: 0px 5px 15px 0px rgba(107,107,107,0.73);
+    background-color: white; /*este codigo si es mio*/
+    padding: 2rem;
+    border-radius: 1rem;
+}
+/* MEDIA QUERY para hacer que el diseño se comporte de diferente manera dependiendo si es celular o tablet o tv */
+@media(min-width: 480px){ /* todo mas grande que un celular */
+    .servicios{ /*clase creada para envolver todos los sections de "servicios"*/
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; /*3 columnas (diseño, aplicaciones, e-commerce*/
+        column-gap: 2rem; /*para crear separacion entre las columnas*/
+    }
+}
+.servicio-especifico{ /*clase creada para editar el diseño interior de cada section de servicio especifico juntas*/
+    display: flex; /*uno delante del otro*/
+    flex-direction: column; /*ahora uno debajo del otro*/
+    align-items: center; /*y todo eso de arriba para poder centrar aqui :)*/
+}
+.servicio-especifico p{ /*clase creada solo para los parrafos de cada servicio*/
+    line-height: 2; /*sangria (espacio entre renglones*/
+    text-align: center;
+}
+.iconos{/*clase creada para editar el diseño del circulo que envuelve a los iconos importados*/
+    height: 15rem;
+    width: 15rem;
+    background-color: #ff2825;
+    border-radius: 50%;
+    display: flex; /*uno delante del otro*/
+    justify-content: center; /*centrar horizontalmente*/
+    align-items: center; /*centrar verticalmente*/
+}
+/* MAIN ("FORMULARIO"contactame llenando...) */
+.formulario fieldset{
+    border: none;
+}
+.formulario{
+    background-color: gray;
+    width: min(60rem, 100%); /*tamaño del box del fomulario*/
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+.formulario p{ /*clase creada para editar la instruccion del formulario (legend)*/
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: gold;
+} 
+/*MEDIA QUERY para cambiar la ubicacion de los boxes en celular o computadora*/
+@media(min-width: 480px){ /* todo mas grande que un celular */
+    .campos{ /*clase que abarca todos los campos a llenar para posicionarlos con GRID*/
+        display: grid;
+        grid-template-columns: 1fr 1fr; /*2 columnas (nombre y telefono)*/
+        /* la ultima fila va a tener 20 rem de tamaño */
+        grid-template-rows: auto auto 20rem; /*3 filas (fila 1: nom y tel - fila 2: correo - fila 3: mensaje*/
+        column-gap: 2rem;
+    }
+}
+.campo-especifico:nth-child(3), .campo-especifico:nth-child(4){ /*esta clase es un desmadre pero controla GRID de arriba*/
+    /* Los objetos 3 y 4 que tengan la clase "campo-especifico" en HTML, se les va a aplicar la sig regla */
+    grid-column: 1/3; /* Que vaya del 1 al 3 en grid (ver con inspector en navegador) */
+}
+.campo-especifico{ /*clase creada para modificar el diseño de cada campo individual juntos*/
+    margin-bottom: 1rem;
+}
+.campo-especifico label{ /*clase creada para solo para los titulos de cada campo (labels)*/
+    color: gold;
+    font-weight: bold;
+    margin-bottom: .5rem;
+    display: block;
+}
+.campo-especifico input{ /*clase creada solo para los boxes*/
+    width: 100%; /*anchura, en este caso todo a lo ancho*/
+    border: none;
+    padding: .5rem;
+    border-radius: .5rem;
+}
+.campo-especifico textarea{ /*clase creada solo para el box Mensaje*/
+    width: 100%; /*anchura, en este caso todo a lo ancho*/
+    border: none;
+    padding: .5rem;
+    border-radius: .5rem;
+    height: 15rem; /*altura*/
+}
+.enviar .boton{ /*clase creada para el boton enviar*/
+    /* celular */
+    width: 100%;
+}  
+/*MEDIA QUERY para cambiar el diseño del boton en celular o computadora*/
+@media(min-width: 480px){ /* todo mas grande que un celular */
+    .enviar .boton{
+        width: auto;
+    }
+}
+/* FOOTER */
+.footer{
+    text-align: center;
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapia Freelancer</title>
+    <!-- Esta libreria NORMALIZE se la pones a todos para mejorar el diseño en todos los navegadores -->
+    <link rel="preload" href="css/normalize.css" as="style">
+    <link rel="stylesheet" href="css/normalize.css">
+    <!-- El link de mi fuente de letra codigo CSS-->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Etiqueta LINK para llamar a la hoja de estilos del archivo codigo CSS -->
+    <link rel="preload" href="css/styles.css" as="style">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+    <!-- ETIQUETA PARA ESTRUCTURAR ARTICLE para entrada de blog o noticias -->
+    <!-- ETIQUETA PARA ESTRUCTURAR ASIDE para barra lateral lado izq o der -->
+<body>
+    <!-- ETIQUETA PARA ESTRUCTURAR HEADER para la parte superior -->
+    <header>
+        <!-- header 1 es el mas importante para el navegador, solo se usa 1 vez por archivo -->
+        <!-- el span es una etiqueta equis que ayuda a "separar" solo por motivos esteticos en codigo CSS -->
+        <!-- Se le da una clase por motivos de especificidad a la hora del codigo CSS, es beuna practica pero no necesario -->
+        <a href="/">
+            <h1 class="titulo">Antonio Tapia <span>Freelancer</span></h1> 
+        </a>
+    </header>
+    <!-- ETIQUETA PARA ESTRUCTURAR DIV para cuando no se pueden usar los otros -->
+    <div class="nav-background">
+        <!-- ETIQUETA PARA ESTRUCTURAR NAV para crear menu de navegacion -->
+        <nav class="navegacion contenedor"> <!--2 clases-->
+            <!-- a href es el enlace y lo que va a adentro de las comillas es a donde me va a dirigir -->
+            <a href="index.html">Inicio</a>
+            <a href="aboutme.html">About Me</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="contactos.html">Contactos</a>
+        </nav>
+    </div>
+    <!-- IMG para agregar una imagen -->
+    <!-- <img src="imagenes/hero.jpg"> -->
+    <!-- ETIQUETA PARA ESTRUCTURAR SECTION para una seccion, titulo de subtema o nuevo contenido -->
+    <section class="imagen1">
+        <div class="contenido-imagen1">
+            <!-- headers mas pequeños (subtemas) del 2 al 6 -->
+            <h2>Clientes</h2>
+        </div>
+    </section>
+    <!-- ETIQUETA PARA ESTRUCTURAR FOOTER para la parte inferior -->
+    <footer class="footer">
+        <p>Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
